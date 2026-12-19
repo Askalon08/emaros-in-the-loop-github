@@ -1,0 +1,17 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editoren
+.vscode/
+.idea/
+
+# Messdaten
+/vera-tracking/daten/
+
+# ROS 2
+/emaros/build/
+/emaros/install/
+/emaros/log/

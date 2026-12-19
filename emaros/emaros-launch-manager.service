@@ -1,0 +1,30 @@
+# Dieses Skript dient als autostart Service und soll beim Hochfahren des Roboters auch den launch_manager starten, da das Service Probleme mit dem sourcen des Workspaces aufwies, wird run_launch_manager.sh als Mittelman gestartet
+# Nutzung: 
+#   1: Auf dem Roboter nach /etc/systemd/system/ kopieren (sudo cp emaros-launch-manager.service /etc/systemd/system/)
+#   2: Verzeichnispfade anpassen und sicherstellen, dass auch die Pfade von run_launch_manager.sh und launch_manager.py korrekt sind
+#   3: im Terminal: sudo systemctl daemon-reload
+#   4: im Terminal(im richtigen Ordner): sudo systemctl enable emaros-launch-manager.service 
+#   4+: falls direkt gestartet werden soll: sudo systemctl start emaros-launch-manager.service
+
+
+#stellt sicher, dass das OS erst mit dem Internet verbunden ist 
+[Unit] 
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+
+############ je nach Umgebung anpassen ##################
+User=user
+Group=user
+ExecStart=/home/user/ros2_ws/run_launch_manager.sh
+#########################################################
+
+KillSignal=SIGINT
+TimeoutStopSec=10
+KillMode=control-group
+# stellt sicher, dass alle Prozesse abfangen werden beim beenden
+
+[Install]
+WantedBy=multi-user.target
